@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — Primary Transformers</title>
+  <link rel="icon" type="image/png" href="/logo-primary.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#222d65',
+            'brand-dark': '#1d2656',
+            'brand-deep': '#1d2966',
+            accent: '#f4a81d',
+            'accent-dark': '#d4900f',
+            dark: '#0a0a0f',
+            'dark-2': '#111118',
+            'dark-3': '#16161f',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Arial', 'sans-serif'],
+          },
+          letterSpacing: {
+            tightest: '-0.03em',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; }
+
+    /* ── Nav dropdown ── */
+    .nav-item:hover .nav-dropdown { display: block; }
+
+    /* ── Fade up on scroll ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Custom scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: #f4a81d; border-radius: 3px; }
+
+    /* ── Product card hover ── */
+    .product-card { transition: box-shadow 0.3s ease, transform 0.3s ease; }
+    .product-card:hover { box-shadow: 0 8px 40px rgba(34,45,101,0.14); transform: translateY(-3px); }
+
+    /* ── Spec table rows ── */
+    .spec-row:not(:last-child) { border-bottom: 1px solid #f0f0f4; }
+
+    /* ── Lead time badge ── */
+    .lead-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: rgba(244,168,29,0.1); border: 1px solid rgba(244,168,29,0.3); border-radius: 999px; }
+  </style>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="bg-white text-dark font-sans antialiased">
+
+<!-- ══════════════════════════════════════
+     NAV
+══════════════════════════════════════ -->
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="padding: 0 clamp(1rem,4vw,3rem);">
+  <div class="max-w-screen-xl mx-auto flex items-center justify-between h-16 md:h-20">
+
+    <a href="/" class="flex items-center gap-2.5 shrink-0">
+      <img src="logo-primary.svg" alt="Primary Transformers" style="height:36px;width:auto;" />
+    </a>
+
+    <ul class="hidden lg:flex items-center gap-7">
+      <li><a href="/#what-we-do" class="nav-link text-sm font-medium text-white/80 hover:text-white transition-colors">What We Do</a></li>
+      <li><a href="/#why-primary" class="nav-link text-sm font-medium text-white/80 hover:text-white transition-colors">Why Primary?</a></li>
+      <li class="nav-item relative group">
+        <button class="nav-link flex items-center gap-1 text-sm font-medium text-white/80 hover:text-white transition-colors">
+          Products
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-dropdown hidden absolute top-full left-0 pt-3">
+          <div class="bg-white rounded-xl shadow-2xl shadow-black/10 border border-gray-100 p-2 min-w-[260px]">
+            <a href="#power-transformers" class="flex items-start gap-3 px-4 py-3 rounded-lg hover:bg-gray-50">
+              <div class="w-8 h-8 rounded-lg bg-brand/8 flex items-center justify-center mt-0.5 shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3l-4 4-4-4"/></svg>
+              </div>
+              <div><p class="text-sm font-semibold text-gray-900">Power Transformers</p><p class="text-xs text-gray-500 mt-0.5">0.5–500 MVA, up to 765 kV</p></div>
+            </a>
+            <a href="#padmount-oil" class="flex items-start gap-3 px-4 py-3 rounded-lg hover:bg-gray-50">
+              <div class="w-8 h-8 rounded-lg bg-brand/8 flex items-center justify-center mt-0.5 shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </div>
+              <div><p class="text-sm font-semibold text-gray-900">Pad-Mount Oil-Filled</p><p class="text-xs text-gray-500 mt-0.5">500 kVA–10 MVA, oil-filled</p></div>
+            </a>
+            <a href="#padmount-dry" class="flex items-start gap-3 px-4 py-3 rounded-lg hover:bg-gray-50">
+              <div class="w-8 h-8 rounded-lg bg-brand/8 flex items-center justify-center mt-0.5 shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <div><p class="text-sm font-semibold text-gray-900">Pad-Mount Dry-Type</p><p class="text-xs text-gray-500 mt-0.5">500 kVA–20 MVA, dry-type</p></div>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li class="nav-item relative group">
+        <button class="nav-link flex items-center gap-1 text-sm font-medium text-white/80 hover:text-white transition-colors">
+          Markets
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-dropdown hidden absolute top-full left-0 pt-3">
+          <div class="bg-white rounded-xl shadow-2xl shadow-black/10 border border-gray-100 p-2 min-w-[180px]">
+            <a href="/#markets" class="block px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-lg">Data Centers</a>
+            <a href="/#markets" class="block px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-lg">Renewable Energy</a>
+            <a href="/#markets" class="block px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-lg">Industrial</a>
+            <a href="/#markets" class="block px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-lg">Utilities</a>
+            <a href="/#markets" class="block px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-lg">Oil &amp; Gas</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/#services" class="nav-link text-sm font-medium text-white/80 hover:text-white transition-colors">Services</a></li>
+    </ul>
+
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="/#contact" id="nav-cta" class="px-5 py-2.5 bg-brand text-white text-sm font-semibold rounded-lg hover:bg-brand-dark active:scale-95 transition-all duration-200">
+        Contact Us
+      </a>
+    </div>
+
+    <button id="hamburger" class="lg:hidden flex flex-col gap-[5px] p-1" aria-label="Menu">
+      <span class="w-6 h-[2px] bg-white rounded transition-all"></span>
+      <span class="w-6 h-[2px] bg-white rounded transition-all"></span>
+      <span class="w-6 h-[2px] bg-white rounded transition-all"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobile-menu" class="fixed inset-0 z-40 bg-dark flex-col pt-24 px-6 gap-4 hidden">
+  <a href="/" onclick="document.getElementById('mobile-menu').style.display='none';menuOpen=false;" class="text-2xl font-bold text-white border-b border-white/10 pb-4">Home</a>
+  <a href="#power-transformers" onclick="document.getElementById('mobile-menu').style.display='none';menuOpen=false;" class="text-2xl font-bold text-white border-b border-white/10 pb-4">Power Transformers</a>
+  <a href="#padmount-oil" onclick="document.getElementById('mobile-menu').style.display='none';menuOpen=false;" class="text-2xl font-bold text-white border-b border-white/10 pb-4">Pad-Mount Oil-Filled</a>
+  <a href="#padmount-dry" onclick="document.getElementById('mobile-menu').style.display='none';menuOpen=false;" class="text-2xl font-bold text-white border-b border-white/10 pb-4">Pad-Mount Dry-Type</a>
+  <a href="/#contact" onclick="document.getElementById('mobile-menu').style.display='none';menuOpen=false;" class="mt-4 w-full text-center py-3 bg-brand text-white font-semibold rounded-lg">Contact Us</a>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="relative overflow-hidden" style="background: #0a0a0f; padding: clamp(8rem,14vw,12rem) clamp(1rem,4vw,3rem) clamp(4rem,7vw,6rem);">
+  <!-- Background orb -->
+  <div class="absolute" style="top:-200px;right:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle, rgba(34,45,101,0.22) 0%, rgba(34,45,101,0.06) 50%, transparent 70%);pointer-events:none;"></div>
+  <div class="absolute" style="bottom:-150px;left:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle, rgba(244,168,29,0.06) 0%, transparent 65%);pointer-events:none;"></div>
+
+  <div class="max-w-screen-xl mx-auto relative">
+    <div class="max-w-3xl">
+      <p class="text-xs font-bold tracking-[0.14em] uppercase mb-4" style="color:#f4a81d;">Product Line</p>
+      <h1 class="text-[clamp(2.6rem,5.5vw,4.4rem)] font-extrabold text-white leading-[1.08] tracking-tightest mb-6">
+        Transformers built for<br>demanding timelines.
+      </h1>
+      <p class="text-[clamp(1rem,1.3vw,1.15rem)] leading-[1.85] mb-10" style="color:rgba(255,255,255,0.6);">
+        Primary offers power transformers, pad-mount oil-filled, and pad-mount dry-type units, all engineered to ANSI/IEEE standards, backed by enforceable US warranties, and delivered faster than any other source.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#power-transformers" class="inline-flex items-center gap-2 px-6 py-3.5 bg-brand text-white font-semibold text-sm rounded-lg hover:bg-brand-dark active:scale-95 transition-all duration-200">
+          Explore Products
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <a href="transformer-builder.html" class="inline-flex items-center gap-2 px-6 py-3.5 border text-white font-semibold text-sm rounded-lg hover:bg-white/8 active:scale-95 transition-all duration-200" style="border-color:rgba(255,255,255,0.2);">
+          Build Your Transformer
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick stat strip -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
+      <div class="rounded-xl p-5" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+        <p class="text-2xl font-extrabold text-white mb-1">500 MVA</p>
+        <p class="text-xs" style="color:rgba(255,255,255,0.45);">Maximum power transformer capacity</p>
+      </div>
+      <div class="rounded-xl p-5" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+        <p class="text-2xl font-extrabold text-white mb-1">6</p>
+        <p class="text-xs" style="color:rgba(255,255,255,0.45);">Manufacturing facilities worldwide</p>
+      </div>
+      <div class="rounded-xl p-5" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+        <p class="text-2xl font-extrabold text-white mb-1">765 kV</p>
+        <p class="text-xs" style="color:rgba(255,255,255,0.45);">Maximum voltage class</p>
+      </div>
+      <div class="rounded-xl p-5" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+        <p class="text-2xl font-extrabold text-white mb-1">FEOC</p>
+        <p class="text-xs" style="color:rgba(255,255,255,0.45);">Compliant supply chain</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PRODUCT 1 — POWER TRANSFORMERS
+══════════════════════════════════════ -->
+<section id="power-transformers" class="bg-white" style="padding: clamp(4rem,7vw,7rem) clamp(1rem,4vw,3rem);">
+  <div class="max-w-screen-xl mx-auto">
+
+    <div class="reveal mb-3">
+      <span class="lead-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f4a81d" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="text-xs font-bold" style="color:#f4a81d;">Industry-best lead times</span>
+      </span>
+    </div>
+
+    <div class="reveal mb-10">
+      <p class="text-xs font-semibold tracking-[0.14em] uppercase text-brand mb-3">Power Transformers</p>
+      <h2 class="text-[clamp(2rem,4vw,3.25rem)] font-extrabold text-dark leading-[1.1] tracking-tightest mb-4">
+        Large, medium &amp; small.<br>Any voltage. Any application.
+      </h2>
+      <p class="text-gray-500 leading-[1.75] max-w-2xl">
+        Primary's power transformer line covers generation, transmission, and substation applications from 0.5 MVA to 500 MVA, all built to ANSI/IEEE C57 standards and backed by third-party test reports.
+      </p>
+    </div>
+
+    <div class="reveal rounded-2xl overflow-hidden border border-gray-200 mb-10" style="animation-delay:0.05s">
+      <img src="powertransformer.jpg" alt="Power transformer installed at substation" class="w-full object-cover" style="max-height:420px;" />
+    </div>
+
+    <div class="reveal grid lg:grid-cols-2 gap-12 items-start" style="animation-delay:0.1s">
+
+      <!-- Spec table -->
+      <div class="rounded-2xl border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4" style="background:#222d65;">
+          <p class="text-sm font-bold text-white">Specifications</p>
+        </div>
+        <div class="divide-y divide-gray-100">
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Capacity Range</span>
+            <span class="text-sm font-medium text-dark">0.5 MVA — 500 MVA</span>
+          </div>
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Voltage Class</span>
+            <span class="text-sm font-medium text-dark">Up to 765 kV</span>
+          </div>
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Configuration</span>
+            <span class="text-sm font-medium text-dark">Three-Phase (3Φ)</span>
+          </div>
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Insulating Fluid</span>
+            <span class="text-sm font-medium text-dark">Mineral Oil &nbsp;|&nbsp; FR3 Natural Ester <span class="text-xs text-gray-400">(fire-resistant, biodegradable)</span></span>
+          </div>
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Standards</span>
+            <span class="text-sm font-medium text-dark">ANSI / IEEE C57 series &nbsp;|&nbsp; UL Listed</span>
+          </div>
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Lead Time</span>
+            <span class="text-sm font-semibold text-dark">Industry best <span class="text-xs font-normal text-gray-400">— contact us with your project constraints</span></span>
+          </div>
+          <div class="grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Applications</span>
+            <span class="text-sm font-medium text-dark">Data center substations, solar &amp; wind, BESS, industrial</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature highlights -->
+      <div class="flex flex-col gap-5">
+        <div class="rounded-xl border border-gray-200 p-6 product-card bg-white">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(34,45,101,0.08);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-dark mb-1">Fastest lead times available</p>
+              <p class="text-xs text-gray-500 leading-relaxed">Big-name OEMs are backlogged. Primary has the manufacturing capacity to deliver when others can't, whatever your timeline.</p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-gray-200 p-6 product-card bg-white">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(34,45,101,0.08);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-dark mb-1">ANSI/IEEE C57: certified, not claimed</p>
+              <p class="text-xs text-gray-500 leading-relaxed">Every unit is built to spec and backed by third-party test reports. No guesswork on compliance.</p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-gray-200 p-6 product-card bg-white">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(34,45,101,0.08);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-dark mb-1">Coast-to-coast service network</p>
+              <p class="text-xs text-gray-500 leading-relaxed">US-based service teams handle commissioning, maintenance, and emergency response. Warranties you can actually enforce, with people on the ground.</p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-gray-200 p-6 product-card bg-white">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(34,45,101,0.08);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-dark mb-1">End-to-end logistics managed</p>
+              <p class="text-xs text-gray-500 leading-relaxed">We coordinate ocean freight, customs clearance, inland transport, and final-mile delivery. Your transformer arrives on time, on site, without surprises.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal mt-8" style="animation-delay:0.2s">
+      <a href="transformer-builder.html" class="inline-flex items-center gap-2 px-6 py-3.5 bg-brand text-white font-semibold text-sm rounded-lg hover:bg-brand-dark active:scale-95 transition-all duration-200">
+        Spec a Power Transformer
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PRODUCT 2 — PAD-MOUNT OIL-FILLED
+══════════════════════════════════════ -->
+<section id="padmount-oil" class="bg-gray-50" style="padding: clamp(4rem,7vw,7rem) clamp(1rem,4vw,3rem);">
+  <div class="max-w-screen-xl mx-auto">
+
+    <div class="reveal mb-3">
+      <span class="lead-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f4a81d" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="text-xs font-bold" style="color:#f4a81d;">Industry-best lead times</span>
+      </span>
+    </div>
+
+    <div class="reveal mb-10">
+      <p class="text-xs font-semibold tracking-[0.14em] uppercase text-brand mb-3">Pad-Mount Oil-Filled Transformers</p>
+      <h2 class="text-[clamp(2rem,4vw,3.25rem)] font-extrabold text-dark leading-[1.1] tracking-tightest mb-4">
+        Fast. Reliable.<br>Ready for the field.
+      </h2>
+      <p class="text-gray-500 leading-[1.75] max-w-2xl">
+        Oil-filled pad-mount transformers for data center distribution, solar and wind interconnects, BESS, and industrial sites. Single- or three-phase, copper or aluminum windings, with FR3 natural ester available for fire-sensitive environments.
+      </p>
+    </div>
+
+    <div class="reveal grid lg:grid-cols-2 gap-12 items-start" style="animation-delay:0.1s">
+
+      <!-- Spec table -->
+      <div class="rounded-2xl border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4" style="background:#222d65;">
+          <p class="text-sm font-bold text-white">Specifications</p>
+        </div>
+        <div class="divide-y divide-gray-100 bg-white">
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Capacity Range</span>
+            <span class="text-sm font-medium text-dark">500 kVA — 10,000 kVA</span>
+          </div>
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Configuration</span>
+            <span class="text-sm font-medium text-dark">1Φ or 3Φ &nbsp;|&nbsp; Copper or Aluminum</span>
+          </div>
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Insulating Fluid</span>
+            <span class="text-sm font-medium text-dark">Mineral Oil &nbsp;|&nbsp; FR3 Natural Ester <span class="text-xs text-gray-400">(fire-resistant, biodegradable)</span></span>
+          </div>
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Standards</span>
+            <span class="text-sm font-medium text-dark">ANSI / IEEE C57.12.25 &amp; C57.12.26 &nbsp;|&nbsp; UL Listed</span>
+          </div>
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Lead Time</span>
+            <span class="text-sm font-semibold text-dark">Industry best <span class="text-xs font-normal text-gray-400">— contact us with your project constraints</span></span>
+          </div>
+          <div class="grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Applications</span>
+            <span class="text-sm font-medium text-dark">Data center distribution, solar &amp; wind, BESS, industrial</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image + compliance badges -->
+      <div class="flex flex-col gap-6">
+        <div class="rounded-2xl overflow-hidden border border-gray-200 aspect-[4/3] bg-gray-100 flex items-center justify-center">
+          <img src="distributionunit.png" alt="Pad-Mount Oil-Filled Transformer" class="w-full h-full object-cover" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-xl p-4 bg-white border border-gray-200 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(34,45,101,0.08);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="text-xs font-semibold text-dark">FEOC Compliant</span>
+          </div>
+          <div class="rounded-xl p-4 bg-white border border-gray-200 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(34,45,101,0.08);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="text-xs font-semibold text-dark">EO 14420 Compliant</span>
+          </div>
+          <div class="rounded-xl p-4 bg-white border border-gray-200 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(34,45,101,0.08);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="text-xs font-semibold text-dark">US Warranty</span>
+          </div>
+          <div class="rounded-xl p-4 bg-white border border-gray-200 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(34,45,101,0.08);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="text-xs font-semibold text-dark">ISO-Certified Factories</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal mt-8" style="animation-delay:0.2s">
+      <a href="transformer-builder.html" class="inline-flex items-center gap-2 px-6 py-3.5 bg-brand text-white font-semibold text-sm rounded-lg hover:bg-brand-dark active:scale-95 transition-all duration-200">
+        Spec a Pad-Mount Oil-Filled Unit
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PRODUCT 3 — PAD-MOUNT DRY-TYPE
+══════════════════════════════════════ -->
+<section id="padmount-dry" class="bg-white" style="padding: clamp(4rem,7vw,7rem) clamp(1rem,4vw,3rem);">
+  <div class="max-w-screen-xl mx-auto">
+
+    <div class="reveal mb-3">
+      <span class="lead-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f4a81d" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="text-xs font-bold" style="color:#f4a81d;">Industry-best lead times</span>
+      </span>
+    </div>
+
+    <div class="reveal mb-10">
+      <p class="text-xs font-semibold tracking-[0.14em] uppercase text-brand mb-3">Pad-Mount Dry-Type Transformers</p>
+      <h2 class="text-[clamp(2rem,4vw,3.25rem)] font-extrabold text-dark leading-[1.1] tracking-tightest mb-4">
+        No fluid. No spill risk.<br>No compromises.
+      </h2>
+      <p class="text-gray-500 leading-[1.75] max-w-2xl">
+        Cast resin and VPI dry-type pad-mount transformers for environments where fluid containment isn't feasible: data halls, wind towers, BESS enclosures, and indoor industrial installations. Up to 20 MVA, available in Class F and Class H insulation.
+      </p>
+    </div>
+
+    <div class="reveal grid lg:grid-cols-2 gap-12 items-start" style="animation-delay:0.1s">
+
+      <!-- Spec table -->
+      <div class="rounded-2xl border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4" style="background:#222d65;">
+          <p class="text-sm font-bold text-white">Specifications</p>
+        </div>
+        <div class="divide-y divide-gray-100 bg-white">
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Capacity Range</span>
+            <span class="text-sm font-medium text-dark">500 kVA — 20,000 kVA</span>
+          </div>
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Configuration</span>
+            <span class="text-sm font-medium text-dark">1Φ or 3Φ &nbsp;|&nbsp; Copper or Aluminum</span>
+          </div>
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Insulation</span>
+            <span class="text-sm font-medium text-dark">Cast Resin (Class F / H) &nbsp;|&nbsp; VPI Vacuum Pressure Impregnated</span>
+          </div>
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Standards</span>
+            <span class="text-sm font-medium text-dark">ANSI / IEEE C57.12.01 &nbsp;|&nbsp; UL Listed</span>
+          </div>
+          <div class="spec-row grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Lead Time</span>
+            <span class="text-sm font-semibold text-dark">Industry best <span class="text-xs font-normal text-gray-400">— contact us with your project constraints</span></span>
+          </div>
+          <div class="grid grid-cols-[160px_1fr] gap-4 px-6 py-4">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-0.5">Applications</span>
+            <span class="text-sm font-medium text-dark">Data center distribution, wind, BESS, industrial</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature highlights -->
+      <div class="flex flex-col gap-5">
+        <div class="rounded-xl border border-gray-200 p-6 product-card bg-white">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(34,45,101,0.08);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-dark mb-1">Zero fluid containment risk</p>
+              <p class="text-xs text-gray-500 leading-relaxed">No oil means no secondary containment requirements, no spill liability, and no NFPA 70B complications. Ideal for indoor data halls and enclosed BESS installations.</p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-gray-200 p-6 product-card bg-white">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(34,45,101,0.08);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-dark mb-1">Cast resin &amp; VPI options</p>
+              <p class="text-xs text-gray-500 leading-relaxed">Class F and Class H insulation for high-ambient environments. VPI offers superior moisture resistance for coastal and humid applications.</p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-gray-200 p-6 product-card bg-white">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(34,45,101,0.08);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-dark mb-1">Industry-best lead times</p>
+              <p class="text-xs text-gray-500 leading-relaxed">Big-name OEMs are backlogged for years. Primary delivers. Contact us with your project constraints and we will tell you exactly what we can do.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal mt-8" style="animation-delay:0.2s">
+      <a href="transformer-builder.html" class="inline-flex items-center gap-2 px-6 py-3.5 bg-brand text-white font-semibold text-sm rounded-lg hover:bg-brand-dark active:scale-95 transition-all duration-200">
+        Spec a Pad-Mount Dry-Type Unit
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     WHY PRIMARY STRIP
+══════════════════════════════════════ -->
+<section class="bg-gray-50" style="padding: clamp(4rem,7vw,7rem) clamp(1rem,4vw,3rem);">
+  <div class="max-w-screen-xl mx-auto">
+
+    <div class="reveal text-center mb-12">
+      <p class="text-xs font-semibold tracking-[0.14em] uppercase text-brand mb-3">Why Primary</p>
+      <h2 class="text-[clamp(2rem,4vw,3.25rem)] font-extrabold text-dark leading-[1.1] tracking-tightest">
+        Every product. Every time.
+      </h2>
+    </div>
+
+    <div class="reveal grid md:grid-cols-2 lg:grid-cols-3 gap-6" style="animation-delay:0.1s">
+
+      <div class="rounded-2xl bg-white border border-gray-200 p-7">
+        <div class="w-12 h-12 rounded-xl mb-5 flex items-center justify-center" style="background:rgba(34,45,101,0.08);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-dark mb-2">Industry-best lead times</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">We've built the supply chain so your projects can actually stay on schedule. Contact us with your constraints and we'll tell you exactly what's possible.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-gray-200 p-7">
+        <div class="w-12 h-12 rounded-xl mb-5 flex items-center justify-center" style="background:rgba(34,45,101,0.08);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-dark mb-2">Coast-to-coast service network</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">US-based service teams are one call away for commissioning, maintenance, and emergency response. No international hold music when something needs to move fast.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-gray-200 p-7">
+        <div class="w-12 h-12 rounded-xl mb-5 flex items-center justify-center" style="background:rgba(34,45,101,0.08);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-dark mb-2">Enforceable US warranties</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">Every unit carries a warranty backed by a US entity, not a factory overseas you can't reach. If something goes wrong, Primary is responsible.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-gray-200 p-7">
+        <div class="w-12 h-12 rounded-xl mb-5 flex items-center justify-center" style="background:rgba(34,45,101,0.08);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-dark mb-2">Turn-key logistics</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">We manage ocean freight, customs, inland transport, and final-mile delivery. You track your order in real time and it shows up where it needs to be.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-gray-200 p-7">
+        <div class="w-12 h-12 rounded-xl mb-5 flex items-center justify-center" style="background:rgba(34,45,101,0.08);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-dark mb-2">FEOC &amp; EO 14420 compliant</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">Our supply chain is structured to meet Foreign Entity of Concern restrictions and Executive Order 14420 requirements, ready for federal and utility procurement.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-gray-200 p-7">
+        <div class="w-12 h-12 rounded-xl mb-5 flex items-center justify-center" style="background:rgba(34,45,101,0.08);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-dark mb-2">Real-time order visibility</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">Watch your transformer move through design, manufacturing, testing, and shipping, 24/7, without having to call anyone to get an update.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     CTA
+══════════════════════════════════════ -->
+<section style="background:#222d65; padding: clamp(4rem,7vw,6rem) clamp(1rem,4vw,3rem);">
+  <div class="max-w-screen-xl mx-auto text-center">
+    <div class="reveal">
+      <h2 class="text-[clamp(2rem,4vw,3rem)] font-extrabold text-white leading-[1.1] tracking-tightest mb-5">
+        Ready to get a quote?
+      </h2>
+      <p class="text-white/60 leading-[1.75] mb-8 max-w-xl mx-auto">
+        Tell us what you need and we'll come back with a fully delivered cost and lead time, usually within 24 hours.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="transformer-builder.html" class="inline-flex items-center gap-2 px-8 py-4 bg-white font-bold text-sm rounded-lg hover:bg-gray-100 active:scale-95 transition-all duration-200" style="color:#222d65;">
+          Build Your Transformer
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222d65" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="/#contact" class="inline-flex items-center gap-2 px-8 py-4 border border-white/25 text-white font-bold text-sm rounded-lg hover:bg-white/8 active:scale-95 transition-all duration-200">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer class="bg-[#060608]" style="padding: clamp(3rem,5vw,5rem) clamp(1rem,4vw,3rem) 1.5rem;">
+  <div class="max-w-screen-xl mx-auto">
+    <div class="grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-10 pb-12 border-b border-white/6">
+      <div class="col-span-2 md:col-span-1">
+        <a href="/" class="flex items-center gap-2.5 mb-4">
+          <img src="logo-primary.svg" alt="Primary Transformers" style="height:28px;width:auto;background:#fff;padding:6px 10px;border-radius:6px;" />
+        </a>
+        <p class="text-xs text-white/30 leading-relaxed max-w-[22ch]">Your Primary source for on-time transformers.</p>
+      </div>
+      <div>
+        <p class="text-[10px] font-bold tracking-[0.12em] uppercase text-white/25 mb-4">Products</p>
+        <ul class="flex flex-col gap-2.5">
+          <li><a href="#power-transformers" class="text-xs text-white/45 hover:text-white transition-colors">Power Transformers</a></li>
+          <li><a href="#padmount-oil" class="text-xs text-white/45 hover:text-white transition-colors">Pad-Mount Oil-Filled</a></li>
+          <li><a href="#padmount-dry" class="text-xs text-white/45 hover:text-white transition-colors">Pad-Mount Dry-Type</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-[10px] font-bold tracking-[0.12em] uppercase text-white/25 mb-4">Markets</p>
+        <ul class="flex flex-col gap-2.5">
+          <li><a href="/#markets" class="text-xs text-white/45 hover:text-white transition-colors">Data Centers</a></li>
+          <li><a href="/#markets" class="text-xs text-white/45 hover:text-white transition-colors">Renewable Energy</a></li>
+          <li><a href="/#markets" class="text-xs text-white/45 hover:text-white transition-colors">Industrial</a></li>
+          <li><a href="/#markets" class="text-xs text-white/45 hover:text-white transition-colors">Utilities</a></li>
+          <li><a href="/#markets" class="text-xs text-white/45 hover:text-white transition-colors">Oil &amp; Gas</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-[10px] font-bold tracking-[0.12em] uppercase text-white/25 mb-4">Services</p>
+        <ul class="flex flex-col gap-2.5">
+          <li><a href="/#services" class="text-xs text-white/45 hover:text-white transition-colors">Field Support</a></li>
+          <li><a href="/#services" class="text-xs text-white/45 hover:text-white transition-colors">Warranty Service</a></li>
+          <li><a href="/#services" class="text-xs text-white/45 hover:text-white transition-colors">Commissioning</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-[10px] font-bold tracking-[0.12em] uppercase text-white/25 mb-4">Company</p>
+        <ul class="flex flex-col gap-2.5">
+          <li><a href="/#what-we-do" class="text-xs text-white/45 hover:text-white transition-colors">What We Do</a></li>
+          <li><a href="/#contact" class="text-xs text-white/45 hover:text-white transition-colors">Contact Us</a></li>
+          <li><a href="transformer-builder.html" class="text-xs text-white/45 hover:text-white transition-colors">Build Your Transformer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-6">
+      <p class="text-[11px] text-white/20">&copy; 2026 Primary Transformers. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a href="https://www.linkedin.com/company/primary-transformers" target="_blank" rel="noopener" class="text-white/30 hover:text-white transition-colors" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" class="text-[11px] text-white/20 hover:text-white/40 transition-colors">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════
+     JS
+══════════════════════════════════════ -->
+<script>
+// ── Nav scroll ──────────────────────────────
+const nav = document.getElementById('nav');
+const navLinks = document.querySelectorAll('.nav-link');
+
+function updateNav() {
+  if (window.scrollY > 50) {
+    nav.style.background = 'rgba(255,255,255,0.97)';
+    nav.style.borderBottom = '1px solid #ebebeb';
+    nav.style.backdropFilter = 'blur(12px)';
+    navLinks.forEach(l => l.style.color = '#333');
+  } else {
+    nav.style.background = 'transparent';
+    nav.style.borderBottom = 'none';
+    nav.style.backdropFilter = 'none';
+    navLinks.forEach(l => l.style.color = 'rgba(255,255,255,0.8)');
+  }
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
+// ── Mobile menu ─────────────────────────────
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+let menuOpen = false;
+hamburger.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.style.display = menuOpen ? 'flex' : 'none';
+});
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  menuOpen = false;
+  mobileMenu.style.display = 'none';
+}));
+
+// ── Scroll reveal ───────────────────────────
+const revealEls = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+}, { threshold: 0.1 });
+revealEls.forEach(el => ro.observe(el));
+</script>
+
+</body>
+</html>
