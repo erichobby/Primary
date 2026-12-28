@@ -55,6 +55,10 @@
     .field-input:focus { border-color: #222d65; box-shadow: 0 0 0 3px rgba(34,45,101,0.08); }
     .field-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; cursor: pointer; }
 
+    /* Unit fields */
+    input.no-spin::-webkit-outer-spin-button, input.no-spin::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input.no-spin { -moz-appearance: textfield; }
+
     /* Spec review panel */
     .spec-row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #f1f5f9; gap: 12px; }
     .spec-row:last-child { border-bottom: none; }
@@ -239,6 +243,18 @@
     <!-- ── LEFT: Accordion form ── -->
     <div class="flex flex-col gap-3" id="spec-form">
 
+      <!-- Units -->
+      <div class="bg-white rounded-2xl border border-gray-100 px-5 py-4">
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-xs font-bold tracking-[0.1em] uppercase text-gray-400">Units</span>
+          <div class="mode-toggle" role="group" aria-label="Unit system">
+            <button type="button" class="mode-btn active" id="btn-us" onclick="setUnits('us')">US</button>
+            <button type="button" class="mode-btn" id="btn-metric" onclick="setUnits('metric')">Metric</button>
+          </div>
+        </div>
+        <p class="text-xs text-gray-400 mt-3">Applies to weight, dimensions, altitude and ambient temperatures. Entered values convert when you switch.</p>
+      </div>
+
       <!-- 01 Basic Information -->
       <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
         <button class="acc-trigger w-full flex items-center gap-3 px-5 py-4 text-left" onclick="toggleAcc(this)">
@@ -310,7 +326,6 @@
               <select class="field-input field-select" data-spec="phase" onchange="updateSpec(this,'phase');checkSection(1,[7,8,9,10,11,12])">
                 <option value="">Select…</option>
                 <option selected>3-Phase (Standard)</option>
-                <option>1-Phase</option>
               </select>
             </div>
           </div>
@@ -430,14 +445,32 @@
         </button>
         <div class="acc-body px-5 pb-5 flex flex-col gap-3">
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="field-label">Max Shipping Weight (kg)</label><input class="field-input" type="text" placeholder="e.g. 80000" data-spec="max-weight" oninput="updateSpec(this,'max-weight')" /></div>
+            <div><label class="field-label">Max Shipping Weight (<span data-unit-label="weight">lb</span>)</label><input class="field-input no-spin" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 176000" data-spec="max-weight" data-unit="weight" data-ph-us="e.g. 176000" data-ph-metric="e.g. 80000" oninput="updateSpec(this,'max-weight')" /></div>
             <div><label class="field-label">Seismic Rating</label><input class="field-input" type="text" placeholder="e.g. IEEE 693 Moderate" data-spec="seismic" oninput="updateSpec(this,'seismic')" /></div>
           </div>
           <p class="text-xs font-bold tracking-[0.08em] uppercase text-gray-400 mt-1">Dimension Limits</p>
-          <div class="grid grid-cols-3 gap-3">
-            <div><label class="field-label">Max Height (m)</label><input class="field-input" type="text" placeholder="e.g. 5.5" data-spec="max-height" oninput="updateSpec(this,'max-height')" /></div>
-            <div><label class="field-label">Max Width (m)</label><input class="field-input" type="text" placeholder="e.g. 4.0" data-spec="max-width" oninput="updateSpec(this,'max-width')" /></div>
-            <div><label class="field-label">Max Length (m)</label><input class="field-input" type="text" placeholder="e.g. 6.0" data-spec="max-length" oninput="updateSpec(this,'max-length')" /></div>
+          <div class="flex flex-col gap-3">
+            <div>
+              <label class="field-label">Max Height (<span data-unit-label="length">ft / in</span>)</label>
+              <div class="flex gap-3">
+                <input class="field-input no-spin min-w-0 flex-1" type="number" min="0" step="any" inputmode="decimal" placeholder="ft, e.g. 18" data-spec="max-height" data-unit="length" data-ph-us="ft, e.g. 18" data-ph-metric="e.g. 5.5" oninput="updateSpec(this,'max-height')" />
+                <input class="field-input no-spin min-w-0 flex-1" type="number" min="0" step="any" inputmode="decimal" placeholder="in, e.g. 0" data-spec-in="max-height" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Max Width (<span data-unit-label="length">ft / in</span>)</label>
+              <div class="flex gap-3">
+                <input class="field-input no-spin min-w-0 flex-1" type="number" min="0" step="any" inputmode="decimal" placeholder="ft, e.g. 13" data-spec="max-width" data-unit="length" data-ph-us="ft, e.g. 13" data-ph-metric="e.g. 4.0" oninput="updateSpec(this,'max-width')" />
+                <input class="field-input no-spin min-w-0 flex-1" type="number" min="0" step="any" inputmode="decimal" placeholder="in, e.g. 1" data-spec-in="max-width" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Max Length (<span data-unit-label="length">ft / in</span>)</label>
+              <div class="flex gap-3">
+                <input class="field-input no-spin min-w-0 flex-1" type="number" min="0" step="any" inputmode="decimal" placeholder="ft, e.g. 19" data-spec="max-length" data-unit="length" data-ph-us="ft, e.g. 19" data-ph-metric="e.g. 6.0" oninput="updateSpec(this,'max-length')" />
+                <input class="field-input no-spin min-w-0 flex-1" type="number" min="0" step="any" inputmode="decimal" placeholder="in, e.g. 8" data-spec-in="max-length" />
+              </div>
+            </div>
           </div>
           <div><label class="field-label">Site Footprint Constraints</label><input class="field-input" type="text" placeholder="Describe any site constraints…" data-spec="footprint" oninput="updateSpec(this,'footprint')" /></div>
         </div>
@@ -513,10 +546,10 @@
               <option>TBD</option>
             </select>
           </div>
-          <div><label class="field-label">Altitude Above Sea Level (m)</label><input class="field-input" type="text" placeholder="e.g. 1000" data-spec="altitude" oninput="updateSpec(this,'altitude')" /></div>
+          <div><label class="field-label">Altitude Above Sea Level (<span data-unit-label="altitude">ft</span>)</label><input class="field-input no-spin" type="number" step="any" inputmode="decimal" placeholder="e.g. 3300" data-spec="altitude" data-unit="altitude" data-ph-us="e.g. 3300" data-ph-metric="e.g. 1000" oninput="updateSpec(this,'altitude')" /></div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="field-label">Max Ambient Temp (°C)</label><input class="field-input" type="text" placeholder="e.g. 40" data-spec="max-temp" oninput="updateSpec(this,'max-temp')" /></div>
-            <div><label class="field-label">Min Ambient Temp (°C)</label><input class="field-input" type="text" placeholder="e.g. -20" data-spec="min-temp" oninput="updateSpec(this,'min-temp')" /></div>
+            <div><label class="field-label">Max Ambient Temp (<span data-unit-label="temp">°F</span>)</label><input class="field-input no-spin" type="number" step="any" inputmode="decimal" placeholder="e.g. 104" data-spec="max-temp" data-unit="temp" data-ph-us="e.g. 104" data-ph-metric="e.g. 40" oninput="updateSpec(this,'max-temp')" /></div>
+            <div><label class="field-label">Min Ambient Temp (<span data-unit-label="temp">°F</span>)</label><input class="field-input no-spin" type="number" step="any" inputmode="decimal" placeholder="e.g. -4" data-spec="min-temp" data-unit="temp" data-ph-us="e.g. -4" data-ph-metric="e.g. -20" oninput="updateSpec(this,'min-temp')" /></div>
           </div>
         </div>
       </div>
@@ -603,7 +636,6 @@
           <div>
             <p class="text-xs font-bold tracking-[0.14em] uppercase text-gray-400">Spec Review</p>
           </div>
-          <button onclick="autofill()" class="text-xs font-semibold text-brand border border-brand/30 px-3 py-1.5 rounded-lg hover:bg-brand/5 transition-colors">Autofill Demo</button>
         </div>
 
         <!-- Section 01 -->
@@ -650,9 +682,9 @@
         <!-- Section 06 -->
         <p class="spec-section-head mt-4">06 Mechanical &amp; Transport</p>
         <div class="spec-row"><span class="spec-key">Max Shipping Weight</span><span class="spec-val" id="rv-max-weight">—</span></div>
-        <div class="spec-row"><span class="spec-key">Max Height (m)</span><span class="spec-val" id="rv-max-height">—</span></div>
-        <div class="spec-row"><span class="spec-key">Max Width (m)</span><span class="spec-val" id="rv-max-width">—</span></div>
-        <div class="spec-row"><span class="spec-key">Max Length (m)</span><span class="spec-val" id="rv-max-length">—</span></div>
+        <div class="spec-row"><span class="spec-key">Max Height</span><span class="spec-val" id="rv-max-height">—</span></div>
+        <div class="spec-row"><span class="spec-key">Max Width</span><span class="spec-val" id="rv-max-width">—</span></div>
+        <div class="spec-row"><span class="spec-key">Max Length</span><span class="spec-val" id="rv-max-length">—</span></div>
         <div class="spec-row"><span class="spec-key">Seismic Rating</span><span class="spec-val" id="rv-seismic">—</span></div>
         <div class="spec-row"><span class="spec-key">Footprint Constraints</span><span class="spec-val" id="rv-footprint">—</span></div>
 
@@ -666,7 +698,7 @@
         <p class="spec-section-head mt-4">08 Environmental &amp; Special</p>
         <div class="spec-row"><span class="spec-key">Corrosion / Paint Class</span><span class="spec-val" id="rv-corrosion">—</span></div>
         <div class="spec-row"><span class="spec-key">Noise Barriers</span><span class="spec-val" id="rv-noise-barriers">—</span></div>
-        <div class="spec-row"><span class="spec-key">Altitude (m)</span><span class="spec-val" id="rv-altitude">—</span></div>
+        <div class="spec-row"><span class="spec-key">Altitude</span><span class="spec-val" id="rv-altitude">—</span></div>
         <div class="spec-row"><span class="spec-key">Max Ambient Temp</span><span class="spec-val" id="rv-max-temp">—</span></div>
         <div class="spec-row"><span class="spec-key">Min Ambient Temp</span><span class="spec-val" id="rv-min-temp">—</span></div>
 
@@ -696,7 +728,10 @@
     <a href="/" class="flex items-center gap-2.5">
       <img src="logo-primary.svg" alt="Primary Transformers" style="height:28px;width:auto;background:#fff;padding:6px 10px;border-radius:6px;" />
     </a>
-    <p class="text-xs text-white/30">© 2025 Primary Transformers. All rights reserved.</p>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <p class="text-xs text-white/30">© <span id="copyright-year">2026</span> Primary Transformers. All rights reserved.</p>
+      <a href="privacy.html" class="text-xs text-white/30 hover:text-white/60 transition-colors">Privacy Policy</a>
+    </div>
   </div>
 </footer>
 
@@ -719,7 +754,8 @@ function toggleAcc(btn) {
 
 // ── Spec review live update ──────────────────
 function updateSpec(el, key) {
-  const val = el.value.trim();
+  key = key || el.dataset.spec || el.dataset.specIn;
+  const val = UNIT_KEYS.includes(key) ? getUnitValue(key) : el.value.trim();
   const rv = document.getElementById('rv-' + key);
   if (rv) {
     rv.textContent = val || '—';
@@ -751,6 +787,8 @@ function checkSection(sectionIdx, fieldIndices) {
 // Listen to all inputs for section checks
 document.querySelectorAll('#spec-form input, #spec-form select, #spec-form textarea').forEach(el => {
   el.addEventListener('input', function() {
+    const unitKey = this.dataset.spec || this.dataset.specIn;
+    if (UNIT_KEYS.includes(unitKey)) canon[unitKey] = readCanon(unitKey);
     updateSpec(this, this.dataset.spec);
     // Find which acc-body this belongs to
     const body = this.closest('.acc-body');
@@ -771,38 +809,110 @@ document.querySelectorAll('#spec-form input, #spec-form select, #spec-form texta
   });
 });
 
-// ── Autofill demo ────────────────────────────
-function autofill() {
-  const demo = {
-    company: 'Acme Power Co.', project: 'Substation Alpha', site: '1200 Grid Blvd, Dallas TX 75201',
-    contact: 'Jane Smith', email: 'jane@acmepower.com', phone: '+1 (214) 555-0198',
-    'hv-rating': '115', 'lv-rating': '13.8', mva: '50', frequency: '60 Hz', phase: '3-Phase (Standard)',
-    'vector-group': 'YNd11', grounding: 'Solidly Grounded',
-    impedance: '8.5', 'no-load-loss': '45000', 'load-loss': '200000', 'temp-rise': '65°C',
-    'sound-req': 'Low Sound', 'sound-limit': '70',
-    'tap-type': 'DETC (De-energized)', 'tap-range': '±10%', 'tap-steps': '9 positions', 'tap-location': 'HV Winding',
-    'hv-bil': '550', 'lv-bil': '150', surge: 'Standard',
-    'max-weight': '80000', seismic: 'IEEE 693 Moderate', 'max-height': '5.5', 'max-width': '4.0', 'max-length': '6.0', footprint: 'None',
-    'cooling-class': 'ONAN (Oil Natural, Air Natural)', 'cooling-redundancy': 'N+1 Redundant', 'oil-type': 'Mineral Oil (Standard)',
-    corrosion: 'C3 (Medium, industrial)', 'noise-barriers': 'No', altitude: '300', 'max-temp': '40', 'min-temp': '-20',
-    testing: 'Full Factory Acceptance Test (FAT)', 'pd-limit': '300',
-    standards: 'IEEE C57 (ANSI)', 'add-standards': 'UL Listed',
-    notes: 'Transformer to serve new wind generation substation. Delivery Q4 2025.'
-  };
-  Object.entries(demo).forEach(([key, val]) => {
-    const el = document.querySelector(`[data-spec="${key}"]`);
-    if (el) {
-      el.value = val;
-      updateSpec(el, key);
-    }
+// ── Units (US / Metric) ──────────────────────
+const UNIT_KEYS = ['max-weight', 'max-height', 'max-width', 'max-length', 'altitude', 'max-temp', 'min-temp'];
+const UNIT_TEXT = {
+  weight:   { us: 'lb',     metric: 'kg' },
+  length:   { us: 'ft / in', metric: 'm' },
+  altitude: { us: 'ft',     metric: 'm' },
+  temp:     { us: '°F',     metric: '°C' }
+};
+let unitSystem = 'us';
+
+const LB_PER_KG = 2.20462262185;
+const M_PER_FT = 0.3048;
+const M_PER_IN = 0.0254;
+
+function roundTo(n, d) { const f = Math.pow(10, d); return Math.round(n * f) / f; }
+function numOrNull(str) { const t = String(str).trim(); if (t === '') return null; const n = Number(t); return isFinite(n) ? n : null; }
+function showNum(n) { return n === null ? '' : String(n); }
+
+function unitField(key) { return document.querySelector('[data-spec="' + key + '"]'); }
+function unitFieldIn(key) { return document.querySelector('[data-spec-in="' + key + '"]'); }
+
+// Value with its unit, e.g. "176000 lb", "18 ft 4 in", "5.6 m", "104 °F"
+function getUnitValue(key) {
+  const main = unitField(key);
+  if (!main) return '';
+  const type = main.dataset.unit;
+  const v = main.value.trim();
+  if (type === 'length' && unitSystem === 'us') {
+    const inEl = unitFieldIn(key);
+    const i = inEl ? inEl.value.trim() : '';
+    const parts = [];
+    if (v) parts.push(v + ' ft');
+    if (i) parts.push(i + ' in');
+    return parts.join(' ');
+  }
+  if (!v) return '';
+  const suffix = type === 'length' ? 'm' : UNIT_TEXT[type][unitSystem];
+  return v + ' ' + suffix;
+}
+
+// Exact value (kg, m, m, °C) behind each field, so switching back and forth never drifts from rounding
+const canon = {};
+
+function readCanon(key) {
+  const main = unitField(key);
+  const type = main.dataset.unit;
+  const v = numOrNull(main.value);
+  if (type === 'length') {
+    if (unitSystem === 'metric') return v;
+    const inEl = unitFieldIn(key);
+    const inch = inEl ? numOrNull(inEl.value) : null;
+    if (v === null && inch === null) return null;
+    return ((v || 0) * 12 + (inch || 0)) * M_PER_IN;
+  }
+  if (v === null) return null;
+  if (type === 'weight')   return unitSystem === 'metric' ? v : v / LB_PER_KG;
+  if (type === 'altitude') return unitSystem === 'metric' ? v : v * M_PER_FT;
+  if (type === 'temp')     return unitSystem === 'metric' ? v : (v - 32) * 5 / 9;
+  return null;
+}
+
+function renderFromCanon(key, system) {
+  const main = unitField(key);
+  const inEl = unitFieldIn(key);
+  const type = main.dataset.unit;
+  const c = canon[key];
+  if (c === undefined || c === null) { main.value = ''; if (inEl) inEl.value = ''; return; }
+  if (type === 'length') {
+    if (system === 'metric') { main.value = showNum(roundTo(c, 2)); if (inEl) inEl.value = ''; return; }
+    const totalIn = c / M_PER_IN;
+    let ft = Math.floor(totalIn / 12);
+    let inch = roundTo(totalIn - ft * 12, 1);
+    if (inch >= 12) { ft += 1; inch = 0; }
+    main.value = showNum(ft);
+    if (inEl) inEl.value = inch ? showNum(inch) : '';
+    return;
+  }
+  let out;
+  if (type === 'weight')   out = system === 'metric' ? roundTo(c, 0) : roundTo(c * LB_PER_KG, 0);
+  if (type === 'altitude') out = system === 'metric' ? roundTo(c, 0) : roundTo(c / M_PER_FT, 0);
+  if (type === 'temp')     out = system === 'metric' ? roundTo(c, 1) : roundTo(c * 9 / 5 + 32, 1);
+  main.value = showNum(out);
+}
+
+function setUnits(system) {
+  if (system === unitSystem) return;
+  UNIT_KEYS.forEach(key => renderFromCanon(key, system));
+  unitSystem = system;
+
+  document.getElementById('btn-us').classList.toggle('active', system === 'us');
+  document.getElementById('btn-metric').classList.toggle('active', system === 'metric');
+
+  document.querySelectorAll('[data-unit-label]').forEach(el => {
+    el.textContent = UNIT_TEXT[el.dataset.unitLabel][system];
   });
-  // Open all accordions & check sections
-  document.querySelectorAll('.acc-body').forEach((body, i) => {
-    body.classList.add('open');
-    const chevron = body.previousElementSibling?.querySelector('.acc-chevron');
-    if (chevron) chevron.classList.add('open');
-    checkSection(i);
+  UNIT_KEYS.forEach(key => {
+    const main = unitField(key);
+    main.placeholder = system === 'us' ? main.dataset.phUs : main.dataset.phMetric;
+    const inEl = unitFieldIn(key);
+    if (inEl) inEl.classList.toggle('hidden', system === 'metric');
+    updateSpec(main, key);
   });
+  checkSection(5);
+  checkSection(7);
 }
 
 // ── Submit → Formspree ───────────────────────
@@ -818,7 +928,9 @@ async function handleSubmit() {
   const fields = container.querySelectorAll('[data-spec]');
   const data = { _subject: 'Transformer Builder Submission (' + (mode === 'specific' ? 'Specific' : 'High-Level') + ')' };
   fields.forEach(el => {
-    if (el.value.trim()) data[el.dataset.spec] = el.value.trim();
+    const key = el.dataset.spec;
+    const val = UNIT_KEYS.includes(key) ? getUnitValue(key) : el.value.trim();
+    if (val) data[key] = val;
   });
 
   try {
@@ -855,6 +967,9 @@ async function handleSubmit() {
     }, 4000);
   }
 }
+
+// ── Footer year ──────────────────────────────
+document.getElementById('copyright-year').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
